@@ -40,6 +40,7 @@
 
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; }
+  html{ overflow-x: hidden; }
   body{
     background: var(--bg);
     color: var(--text);
@@ -49,6 +50,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    width: 100%;
   }
   ::selection{ background: var(--accent); color: #fff; }
   a{ color: inherit; text-decoration: none; }
@@ -597,48 +599,112 @@
   /* Mobile toggle button */
   .mobile-side-toggle{
     display: none;
-    position: fixed; top: 16px; right: 16px; z-index: 50;
-    width: 44px; height: 44px;
+    position: fixed; top: 14px; right: 14px; z-index: 60;
+    width: 46px; height: 46px;
     border-radius: 12px;
     background: var(--side);
     color: var(--side-text);
     border: 1px solid var(--line-dark);
     align-items: center; justify-content: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
   }
-  .mobile-side-toggle svg{ width: 18px; height: 18px; }
+  .mobile-side-toggle svg{ width: 20px; height: 20px; }
+  .mobile-side-toggle:active{ transform: scale(0.95); }
+
+  /* Backdrop when sidebar open on mobile */
+  .side-backdrop{
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(24,23,28,0.5);
+    backdrop-filter: blur(2px);
+    z-index: 35;
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .side-backdrop.open{ opacity: 1; }
 
   /* ============== RESPONSIVE ============== */
-  @media (max-width: 1100px){
+  @media (max-width: 1200px){
     :root{ --sidebar-w: 280px; }
-    .content{ padding: 32px 36px 72px; }
+    .content{ padding: 32px 40px 72px; }
   }
-  @media (max-width: 920px){
+
+  @media (max-width: 1024px){
     .shell{ grid-template-columns: 1fr; }
     .sidebar{
       position: fixed; top: 0; left: 0;
-      width: 300px; height: 100vh;
+      width: min(320px, 85vw); height: 100vh; height: 100dvh;
       transform: translateX(-100%);
       transition: transform .3s cubic-bezier(.2,.8,.2,1);
       z-index: 40;
+      padding: 28px 26px 24px;
     }
     .sidebar.open{ transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.5); }
     .mobile-side-toggle{ display: inline-flex; }
-    .content{ padding: 72px 22px 60px; }
-    .hero-bottom{ grid-template-columns: 1fr; gap: 28px; }
+    .side-backdrop{ display: block; }
+    .side-backdrop:not(.open){ pointer-events: none; }
+    .content{ padding: 76px 32px 60px; }
+    .hero{ padding: 12px 0 56px; }
+    .hero-bottom{ grid-template-columns: 1fr; gap: 36px; justify-items: start; }
     .about-grid{ grid-template-columns: 1fr; gap: 24px; }
     .services{ grid-template-columns: 1fr; }
-    .skills{ grid-template-columns: 1fr; gap: 20px; }
-    .proj{ grid-template-columns: 1fr; gap: 16px; }
+    .skills{ grid-template-columns: 1fr; gap: 18px; }
+    .proj{ grid-template-columns: 1fr; gap: 16px; padding: 18px; }
     .proj-media{ aspect-ratio: 16 / 9; }
-    .contact-card{ padding: 36px 24px; grid-template-columns: 1fr; gap: 28px; border-radius: 16px; }
-    .topnav{ gap: 20px; }
-    .topnav a{ font-size: 12.5px; }
-    .stats{ gap: 28px; }
+    .contact-card{ padding: 36px 24px; grid-template-columns: 1fr; gap: 28px; border-radius: 18px; }
+    section.block{ padding: 48px 0; }
+    .block-head{ margin-bottom: 32px; }
+    /* Horizontally scrollable top nav — never hide links */
+    .topnav{
+      gap: 18px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      margin-right: -16px;
+      padding-right: 16px;
+      padding-bottom: 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .topnav::-webkit-scrollbar{ display: none; }
+    .topnav a{ font-size: 13px; flex-shrink: 0; white-space: nowrap; }
   }
-  @media (max-width: 480px){
-    .topnav a:not(.active){ display: none; }
-    .topnav{ justify-content: center; }
+
+  @media (max-width: 640px){
+    .content{ padding: 72px 20px 48px; }
+    .hero h1{ font-size: clamp(32px, 9vw, 44px); }
+    .hero-lead{ font-size: 15.5px; margin-bottom: 36px; }
+    .stats{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+    .stat{ padding-left: 12px; border-left-width: 2px; }
+    .stat-num{ font-size: 28px; }
+    .stat-lbl{ font-size: 10.5px; margin-top: 6px; letter-spacing: 0.03em; }
+    .badge-rot{ width: 108px; height: 108px; }
+    .badge-rot .badge-core{ width: 46px; height: 46px; }
+    .block-title{ font-size: clamp(26px, 7vw, 34px); }
+    .svc{ padding: 24px 20px; }
+    .svc h3{ font-size: 18px; }
+    .about-facts{ padding: 22px; }
+    .proj h3{ font-size: 19px; }
+    .proj p{ font-size: 14px; }
+    .contact-card h2{ font-size: clamp(24px, 6.5vw, 30px); }
+    .contact-btn{ padding: 14px 16px; gap: 12px; }
+    .contact-btn .val{ font-size: 13.5px; word-break: break-word; }
+    .marquee-track{ font-size: 14px; gap: 28px; }
+    footer.site-footer{ font-size: 12.5px; justify-content: center; text-align: center; }
+  }
+
+  @media (max-width: 380px){
+    .content{ padding: 70px 16px 44px; }
+    .stats{ gap: 10px; }
+    .stat-num{ font-size: 24px; }
+    .stat{ padding-left: 10px; }
+    .hero h1{ font-size: 30px; line-height: 1.08; }
+    .side-info .val{ font-size: 12.5px; }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -650,8 +716,9 @@
 <body>
 
 <button class="mobile-side-toggle" id="sideToggle" aria-label="Toggle menu">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
 </button>
+<div class="side-backdrop" id="sideBackdrop" aria-hidden="true"></div>
 
 <div class="shell">
 
@@ -1072,13 +1139,32 @@
   // Mobile sidebar toggle
   const sideToggle = document.getElementById('sideToggle');
   const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sideBackdrop');
+  const menuIcon = document.getElementById('menuIcon');
+  const openSide = () => {
+    sidebar.classList.add('open');
+    backdrop.classList.add('open');
+    menuIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+    document.body.style.overflow = 'hidden';
+  };
+  const closeSide = () => {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('open');
+    menuIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+    document.body.style.overflow = '';
+  };
   sideToggle.addEventListener('click', () => {
-    sidebar.classList.toggle('open');
+    if (sidebar.classList.contains('open')) closeSide(); else openSide();
   });
+  backdrop.addEventListener('click', closeSide);
   // Close sidebar when a link inside it is tapped (mobile)
   sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    if (window.innerWidth <= 920) sidebar.classList.remove('open');
+    if (window.innerWidth <= 1024) closeSide();
   }));
+  // Reset on resize to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024 && sidebar.classList.contains('open')) closeSide();
+  });
 
   // Reveal on scroll
   const io = new IntersectionObserver((entries) => {
