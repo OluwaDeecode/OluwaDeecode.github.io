@@ -4,33 +4,38 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Adedayo Adetotun — AI Automation Engineer</title>
-<meta name="description" content="Adedayo Adetotun (OluwaDeecode). I design and build AI-powered workflows that take repetitive work off your team's plate. n8n, Make.com, Zapier." />
+<meta name="description" content="Adedayo Adetotun (OluwaDeecode) — AI Automation Engineer building reliable multi-step workflows in n8n, Make.com, and Zapier." />
 <meta property="og:title" content="Adedayo Adetotun — AI Automation Engineer" />
 <meta property="og:description" content="I design and build AI-powered workflows that take repetitive work off your team's plate." />
-<meta name="theme-color" content="#f8f7f4" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-size='54' font-family='Inter,sans-serif' font-weight='700' fill='%23f8f7f4'%3EA%3C/text%3E%3C/svg%3E" />
+<meta name="theme-color" content="#18171c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ff5f45'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-size='46' font-family='Inter,sans-serif' font-weight='800' fill='%2318171c'%3EAA%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #f8f7f4;
-    --bg-card: #ffffff;
-    --bg-soft: #f0eee8;
-    --text: #0e0e0e;
-    --text-2: #3a3a3a;
-    --muted: #6d6d6d;
-    --faint: #9b9b9b;
-    --line: #e8e5df;
-    --line-strong: #d6d2c8;
-    --accent: #c4613a;       /* warm terracotta */
-    --accent-soft: #f5ebe3;
-    --success: #2f7d4b;
-    --radius: 14px;
-    --radius-sm: 10px;
-    --shadow-sm: 0 1px 2px rgba(10,10,10,0.04);
-    --shadow-md: 0 8px 28px rgba(14,14,14,0.07);
-    --maxw: 1080px;
+    --bg:          #f6f4ef;     /* cream content bg */
+    --bg-card:     #ffffff;
+    --bg-soft:     #ecebe4;
+    --side:        #18171c;     /* near-black navy */
+    --side-elev:   #22222a;
+    --side-text:   #f1efe9;
+    --side-muted:  #9c9aa3;
+    --text:        #18171c;
+    --text-2:      #3b3a40;
+    --muted:       #6b6a70;
+    --faint:       #a8a6a0;
+    --line:        #e4e1d8;
+    --line-strong: #d1cdc0;
+    --line-dark:   #2e2d35;
+    --accent:      #ff5f45;     /* warm coral orange */
+    --accent-2:    #ffb400;     /* amber accent for small bits */
+    --radius:      16px;
+    --radius-sm:   10px;
+    --radius-xs:   6px;
+    --sidebar-w:   320px;
+    --maxw:        980px;
+    --shadow-md:   0 10px 30px rgba(24,23,28,0.07);
   }
 
   *{ box-sizing:border-box; margin:0; padding:0; }
@@ -39,8 +44,8 @@
     background: var(--bg);
     color: var(--text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 15.5px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -48,394 +53,592 @@
   ::selection{ background: var(--accent); color: #fff; }
   a{ color: inherit; text-decoration: none; }
   button{ font: inherit; cursor:pointer; background:none; border:0; color:inherit; }
-  img{ max-width:100%; display:block; }
+  img,svg{ max-width: 100%; display: block; }
+  .display{ font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; }
 
-  .container{ max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+  /* ============== SHELL ============== */
+  .shell{ display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
 
-  /* ---------- Nav ---------- */
-  .nav{
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(248,247,244,0.82);
-    backdrop-filter: saturate(140%) blur(10px);
-    -webkit-backdrop-filter: saturate(140%) blur(10px);
-    border-bottom: 1px solid transparent;
-    transition: border-color .2s ease, background .2s ease;
+  /* ============== SIDEBAR ============== */
+  .sidebar{
+    background: var(--side);
+    color: var(--side-text);
+    position: sticky; top: 0;
+    height: 100vh;
+    padding: 36px 32px 28px;
+    display: flex; flex-direction: column;
+    border-right: 1px solid #0b0a0e;
+    overflow-y: auto;
   }
-  .nav.scrolled{ border-bottom-color: var(--line); }
-  .nav-inner{
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 28px;
-    max-width: var(--maxw);
-    margin: 0 auto;
-  }
-  .brand{
-    display: flex; align-items: center; gap: 10px;
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: -0.01em;
-  }
-  .brand-mark{
-    width: 28px; height: 28px; border-radius: 8px;
-    background: var(--text);
-    color: var(--bg);
+  .sidebar::-webkit-scrollbar{ width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb{ background: #2e2d35; border-radius: 4px; }
+
+  .monogram{
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--side);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 13px;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    position: relative;
   }
-  .brand-name{ color: var(--text); }
-  .brand-name .mut{ color: var(--muted); font-weight: 500; }
+  .monogram::after{
+    content:""; position: absolute; inset: -5px;
+    border-radius: 50%; border: 1px dashed rgba(255,95,69,0.3);
+    animation: spin 18s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
 
-  .nav-links{
-    display: flex; align-items: center; gap: 32px;
-    list-style: none;
+  .side-name{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 4px;
   }
-  .nav-links a{
+  .side-role{
+    font-size: 13px;
+    color: var(--side-muted);
+    margin-bottom: 24px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .side-role::before{
+    content:""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: #33d685;
+    box-shadow: 0 0 0 0 rgba(51,214,133,0.6);
+    animation: pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(51,214,133,0.6); }
+    70%{ box-shadow: 0 0 0 7px rgba(51,214,133,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(51,214,133,0); }
+  }
+
+  .side-info{
+    list-style: none;
+    border-top: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+    padding: 16px 0;
+    margin-bottom: 20px;
+    display: grid; gap: 14px;
+  }
+  .side-info li{ display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  .side-info .ic{
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--side-elev);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .side-info .ic svg{ width: 14px; height: 14px; }
+  .side-info .lbl{ color: var(--side-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+  .side-info .val{ color: var(--side-text); word-break: break-all; }
+  .side-info a:hover .val{ color: var(--accent); }
+
+  .side-socials{
+    display: flex; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .side-socials a{
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--side-elev);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+    color: var(--side-text);
+  }
+  .side-socials a:hover{ background: var(--accent); color: var(--side); transform: translateY(-2px); }
+  .side-socials svg{ width: 15px; height: 15px; }
+
+  .hire-btn{
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--side);
+    font-weight: 600;
     font-size: 14px;
-    color: var(--text-2);
+    transition: transform .25s ease, background .25s ease;
+    margin-top: auto;
+  }
+  .hire-btn:hover{ background: var(--side-text); transform: translateY(-2px); }
+  .hire-btn svg{ width: 15px; height: 15px; transition: transform .25s ease; }
+  .hire-btn:hover svg{ transform: translateX(4px); }
+
+  /* ============== CONTENT ============== */
+  .content{ padding: 36px 56px 80px; max-width: 100%; }
+  .wrap{ max-width: var(--maxw); margin: 0 auto; }
+
+  /* Top nav */
+  .topnav{
+    display: flex; justify-content: flex-end; align-items: center;
+    gap: 36px;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav a{
+    font-size: 13.5px;
     font-weight: 500;
+    color: var(--text-2);
     position: relative;
     transition: color .2s ease;
   }
-  .nav-links a::after{
+  .topnav a::after{
     content:""; position: absolute; left: 0; bottom: -4px;
-    width: 100%; height: 1px; background: var(--text);
+    width: 100%; height: 1px; background: var(--accent);
     transform: scaleX(0); transform-origin: left;
     transition: transform .3s cubic-bezier(.2,.8,.2,1);
   }
-  .nav-links a:hover{ color: var(--text); }
-  .nav-links a:hover::after{ transform: scaleX(1); }
-  .nav-cta{
-    padding: 9px 16px;
-    border: 1px solid var(--text);
-    background: var(--text);
-    color: var(--bg);
-    border-radius: 999px;
-    font-size: 13.5px;
-    font-weight: 500;
-    transition: transform .2s ease, background .2s ease;
-  }
-  .nav-cta:hover{ background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
-  .nav-cta::after{ display:none; }
+  .topnav a:hover{ color: var(--text); }
+  .topnav a:hover::after{ transform: scaleX(1); }
+  .topnav a.active{ color: var(--text); }
+  .topnav a.active::after{ transform: scaleX(1); background: var(--text); }
 
-  /* ---------- Hero ---------- */
-  .hero{ padding: 72px 0 80px; }
+  /* ============== HERO ============== */
+  .hero{ padding: 20px 0 80px; position: relative; }
   .eyebrow{
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 6px 12px;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-size: 13px;
-    color: var(--text-2);
-    margin-bottom: 28px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: inline-flex; align-items: center; gap: 12px;
   }
-  .eyebrow-dot{
-    display:inline-block; width:7px; height:7px; border-radius: 50%;
-    background: var(--success);
-    position: relative;
-  }
-  .eyebrow-dot::after{
-    content:""; position: absolute; inset: -3px;
-    border-radius: 50%; border: 1px solid var(--success);
-    opacity: 0;
-    animation: ripple 2.2s ease-out infinite;
-  }
-  @keyframes ripple{
-    0%{ transform: scale(0.6); opacity: 0.6; }
-    80%{ transform: scale(1.8); opacity: 0; }
-    100%{ opacity: 0; }
+  .eyebrow::before{
+    content:""; width: 28px; height: 1px; background: var(--muted);
   }
   .hero h1{
-    font-size: clamp(38px, 6vw, 68px);
-    line-height: 1.04;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 6.5vw, 76px);
     font-weight: 700;
     letter-spacing: -0.035em;
-    margin-bottom: 20px;
-    max-width: 880px;
+    line-height: 1.02;
+    margin-bottom: 24px;
+    max-width: 780px;
   }
-  .hero h1 .accent{ color: var(--accent); }
-  .hero-sub{
-    font-size: 18px;
-    color: var(--muted);
-    max-width: 620px;
-    margin-bottom: 36px;
-    line-height: 1.55;
-  }
-  .hero-sub b{ color: var(--text); font-weight: 500; }
-
-  .hero-actions{ display:flex; flex-wrap: wrap; gap: 12px; }
-  .btn{
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 13px 22px;
-    border-radius: 999px;
-    font-weight: 500;
-    font-size: 14.5px;
-    transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
-  }
-  .btn-primary{
-    background: var(--text);
-    color: var(--bg);
-    border: 1px solid var(--text);
-  }
-  .btn-primary:hover{ background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-  .btn-secondary{
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--line-strong);
-  }
-  .btn-secondary:hover{ border-color: var(--text); transform: translateY(-2px); }
-  .btn svg{ width:16px; height:16px; }
-
-  /* ---------- Section head ---------- */
-  .section{ padding: 72px 0; }
-  .section-head{ margin-bottom: 48px; max-width: 720px; }
-  .section-label{
-    font-size: 13px;
-    font-weight: 600;
+  .hero h1 .acc{
     color: var(--accent);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
+    font-style: italic;
+    font-weight: 500;
   }
-  .section-title{
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    margin-bottom: 14px;
-  }
-  .section-intro{
-    font-size: 16.5px;
+  .hero-lead{
+    font-size: 17px;
     color: var(--muted);
     max-width: 560px;
     line-height: 1.6;
+    margin-bottom: 44px;
   }
 
-  /* ---------- What I do (services) ---------- */
-  .services{
+  .hero-bottom{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
   }
-  .service{
-    padding: 28px 24px;
+  .stats{
+    display: flex; gap: 48px;
+  }
+  .stat{ border-left: 2px solid var(--accent); padding-left: 16px; }
+  .stat-num{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .stat-num .plus{ color: var(--accent); }
+  .stat-lbl{
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Rotating badge */
+  .badge-rot{
+    width: 130px; height: 130px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .badge-rot svg{
+    width: 100%; height: 100%;
+    animation: spin 20s linear infinite;
+  }
+  .badge-rot .badge-text{
+    fill: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .badge-rot .badge-core{
+    position: absolute;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--side);
+  }
+  .badge-rot .badge-core svg{
+    width: 22px; height: 22px;
+    animation: none;
+  }
+
+  /* ============== SECTION STYLES ============== */
+  section.block{ padding: 60px 0; border-top: 1px dashed var(--line-strong); }
+  .block-head{ margin-bottom: 44px; }
+  .block-sub{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .block-sub::before{
+    content:""; width: 24px; height: 1px; background: var(--accent);
+  }
+  .block-title{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 4.3vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    max-width: 640px;
+  }
+  .block-title .acc{ color: var(--accent); font-style: italic; font-weight: 500; }
+
+  /* ============== ABOUT ============== */
+  .about-grid{
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .about-grid p{
+    font-size: 15.5px;
+    color: var(--text-2);
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+  .about-grid b{ color: var(--text); font-weight: 600; }
+  .about-facts{
     background: var(--bg-card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    padding: 26px 28px;
+    box-shadow: var(--shadow-md);
   }
-  .service:hover{ border-color: var(--line-strong); transform: translateY(-3px); box-shadow: var(--shadow-md); }
-  .service-icon{
-    width: 46px; height: 46px; border-radius: 12px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 20px;
-  }
-  .service-icon svg{ width: 22px; height: 22px; }
-  .service h3{
-    font-size: 17px;
+  .about-facts dl{ display: grid; gap: 14px; }
+  .about-facts dt{
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     font-weight: 600;
-    margin-bottom: 8px;
-    letter-spacing: -0.01em;
+    margin-bottom: 3px;
   }
-  .service p{
+  .about-facts dd{
     font-size: 14.5px;
+    color: var(--text);
+    font-weight: 500;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .about-facts dl > div:last-child dd{ border-bottom: 0; padding-bottom: 0; }
+
+  /* ============== SERVICES ============== */
+  .services{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .svc{
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .svc::before{
+    content:""; position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .svc:hover{ transform: translateY(-4px); border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+  .svc:hover::before{ transform: scaleX(1); }
+  .svc-num{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--faint);
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+  .svc h3{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
+  }
+  .svc p{
+    font-size: 14px;
     color: var(--muted);
     line-height: 1.6;
   }
 
-  /* ---------- Work ---------- */
-  .work-list{
+  /* ============== SKILLS ============== */
+  .skills{
     display: grid;
-    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px 48px;
   }
-  .work-card{
+  .skill-row{ display: grid; gap: 8px; }
+  .skill-top{
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .skill-name{ font-size: 14.5px; font-weight: 500; }
+  .skill-pct{ font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar{
+    height: 6px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill{
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+    width: 0;
+    transition: width 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* ============== PORTFOLIO ============== */
+  .projects{
+    display: grid; gap: 18px;
+  }
+  .proj{
     display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 36px;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    padding: 24px;
     background: var(--bg-card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 28px;
     transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
-    position: relative;
-    overflow: hidden;
   }
-  .work-card:hover{ border-color: var(--line-strong); box-shadow: var(--shadow-md); }
-  .work-media{
+  .proj:hover{ border-color: var(--line-strong); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .proj-media{
     aspect-ratio: 4 / 3;
     border-radius: var(--radius-sm);
     overflow: hidden;
     position: relative;
-    background: var(--bg-soft);
     display: flex; align-items: center; justify-content: center;
     transition: transform .4s cubic-bezier(.2,.8,.2,1);
   }
-  .work-card:hover .work-media{ transform: scale(1.02); }
-  .work-media.n8n{ background: linear-gradient(135deg, #ff6d5a, #ea4b71); color:#fff; }
-  .work-media.make{ background: linear-gradient(135deg, #6d47ff, #884dff); color:#fff; }
-  .work-media.zapier{ background: linear-gradient(135deg, #ff4a00, #ff7849); color:#fff; }
-  .work-media svg{ width: 54%; height: auto; }
-  .work-media .wm-label{
-    position: absolute; bottom: 14px; left: 16px;
+  .proj:hover .proj-media{ transform: scale(1.02); }
+  .proj-media.n8n{ background: linear-gradient(135deg, #ff6d5a, #ea4b71); color:#fff; }
+  .proj-media.make{ background: linear-gradient(135deg, #6d47ff, #884dff); color:#fff; }
+  .proj-media.zapier{ background: linear-gradient(135deg, #ff4a00, #ff7849); color:#fff; }
+  .proj-media svg{ width: 56%; height: auto; }
+  .proj-platform{
     font-size: 11.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.85);
-    font-weight: 600;
-  }
-  .work-body{ display: flex; flex-direction: column; justify-content: center; }
-  .work-platform{
-    font-size: 12px;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     font-weight: 600;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  .work-title{
-    font-size: 22px;
+  .proj h3{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
     font-weight: 600;
     letter-spacing: -0.02em;
     margin-bottom: 10px;
     line-height: 1.25;
   }
-  .work-desc{
-    font-size: 15px;
+  .proj p{
+    font-size: 14.5px;
     color: var(--muted);
-    margin-bottom: 20px;
-    max-width: 520px;
+    margin-bottom: 16px;
     line-height: 1.6;
   }
-  .work-tags{
-    display:flex; flex-wrap: wrap; gap: 8px;
-  }
-  .work-tag{
-    padding: 5px 11px;
+  .proj-tags{ display:flex; flex-wrap: wrap; gap: 8px; }
+  .proj-tag{
+    padding: 4px 10px;
     background: var(--bg-soft);
     color: var(--text-2);
     border-radius: 999px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 500;
   }
 
-  /* ---------- About ---------- */
-  .about{
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 64px;
-    align-items: start;
+  /* ============== MARQUEE ============== */
+  .marquee{
+    margin-top: 8px;
+    overflow: hidden;
+    border-top: 1px dashed var(--line-strong);
+    border-bottom: 1px dashed var(--line-strong);
+    padding: 20px 0;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
-  .about p{
-    font-size: 16.5px;
-    color: var(--text-2);
-    margin-bottom: 18px;
-    line-height: 1.7;
-  }
-  .about p:last-child{ margin-bottom: 0; }
-  .about-stack{
-    background: var(--bg-card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 26px 28px;
-  }
-  .about-stack h4{
-    font-size: 13px;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 18px;
-    font-weight: 600;
-  }
-  .about-stack h4:not(:first-child){ margin-top: 24px; }
-  .about-stack ul{ list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-  .about-stack li{
-    padding: 5px 11px;
-    background: var(--bg-soft);
-    border-radius: 999px;
-    font-size: 13px;
-    color: var(--text-2);
+  .marquee-track{
+    display: inline-flex; gap: 40px;
+    white-space: nowrap;
+    animation: slide 34s linear infinite;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    color: var(--text);
     font-weight: 500;
   }
+  .marquee-track em{ color: var(--accent); font-style: normal; }
+  @keyframes slide{ to{ transform: translateX(-50%); } }
 
-  /* ---------- Contact ---------- */
-  .contact{
-    background: var(--text);
-    color: var(--bg);
+  /* ============== CONTACT ============== */
+  .contact-card{
+    background: var(--side);
+    color: var(--side-text);
     border-radius: 20px;
-    padding: 64px 52px;
+    padding: 56px 48px;
     position: relative;
     overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: center;
   }
-  .contact::before{
+  .contact-card::before{
     content:""; position: absolute;
-    right: -120px; top: -120px;
-    width: 340px; height: 340px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(196,97,58,0.35), transparent 70%);
+    right: -140px; top: -140px;
+    width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,95,69,0.35), transparent 70%);
     pointer-events: none;
   }
-  .contact-inner{ position: relative; z-index: 1; max-width: 580px; }
-  .contact h2{
-    font-size: clamp(30px, 4vw, 42px);
+  .contact-card h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.1;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
+    position: relative; z-index: 1;
   }
-  .contact p{
-    color: rgba(248,247,244,0.72);
-    font-size: 17px;
-    margin-bottom: 32px;
+  .contact-card h2 .acc{ color: var(--accent); font-style: italic; font-weight: 500; }
+  .contact-card p{
+    color: rgba(241,239,233,0.7);
+    font-size: 15px;
     line-height: 1.6;
-    max-width: 500px;
+    max-width: 440px;
+    position: relative; z-index: 1;
   }
-  .contact-actions{ display: flex; flex-wrap: wrap; gap: 12px; }
-  .contact-actions .btn-primary{
-    background: var(--bg);
-    color: var(--text);
-    border-color: var(--bg);
+  .contact-actions{
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative; z-index: 1;
   }
-  .contact-actions .btn-primary:hover{ background: var(--accent); color: #fff; border-color: var(--accent); }
-  .contact-actions .btn-secondary{
-    color: var(--bg);
-    border-color: rgba(248,247,244,0.3);
+  .contact-btn{
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    transition: background .25s ease, border-color .25s ease, transform .25s ease;
   }
-  .contact-actions .btn-secondary:hover{ border-color: var(--bg); }
+  .contact-btn:hover{ background: rgba(255,95,69,0.1); border-color: var(--accent); transform: translateY(-2px); }
+  .contact-btn .ic{
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--accent);
+    color: var(--side);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-btn .ic svg{ width: 16px; height: 16px; }
+  .contact-btn .lbl{ font-size: 11px; color: var(--side-muted); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 1px; }
+  .contact-btn .val{ font-size: 14.5px; color: var(--side-text); font-weight: 500; }
 
-  /* ---------- Footer ---------- */
-  footer{
-    padding: 44px 0 36px;
-    margin-top: 32px;
-    border-top: 1px solid var(--line);
+  /* ============== FOOTER ============== */
+  footer.site-footer{
+    margin-top: 60px;
+    padding-top: 28px;
+    border-top: 1px dashed var(--line-strong);
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 13.5px;
-    color: var(--muted);
     flex-wrap: wrap;
     gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
   }
-  footer a{ transition: color .2s ease; }
-  footer a:hover{ color: var(--text); }
+  footer.site-footer a:hover{ color: var(--accent); }
 
-  /* ---------- Reveal ---------- */
+  /* ============== REVEAL ============== */
   .reveal{
     opacity: 0;
     transform: translateY(18px);
     transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
   }
   .reveal.in{ opacity: 1; transform: translateY(0); }
-  .stagger > *{ transition-delay: var(--d, 0ms); }
 
-  /* ---------- Mobile ---------- */
-  @media (max-width: 860px){
+  /* Mobile toggle button */
+  .mobile-side-toggle{
+    display: none;
+    position: fixed; top: 16px; right: 16px; z-index: 50;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--side);
+    color: var(--side-text);
+    border: 1px solid var(--line-dark);
+    align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .mobile-side-toggle svg{ width: 18px; height: 18px; }
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width: 1100px){
+    :root{ --sidebar-w: 280px; }
+    .content{ padding: 32px 36px 72px; }
+  }
+  @media (max-width: 920px){
+    .shell{ grid-template-columns: 1fr; }
+    .sidebar{
+      position: fixed; top: 0; left: 0;
+      width: 300px; height: 100vh;
+      transform: translateX(-100%);
+      transition: transform .3s cubic-bezier(.2,.8,.2,1);
+      z-index: 40;
+    }
+    .sidebar.open{ transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.5); }
+    .mobile-side-toggle{ display: inline-flex; }
+    .content{ padding: 72px 22px 60px; }
+    .hero-bottom{ grid-template-columns: 1fr; gap: 28px; }
+    .about-grid{ grid-template-columns: 1fr; gap: 24px; }
     .services{ grid-template-columns: 1fr; }
-    .work-card{ grid-template-columns: 1fr; gap: 20px; padding: 22px; }
-    .work-media{ aspect-ratio: 16 / 9; }
-    .about{ grid-template-columns: 1fr; gap: 32px; }
-    .contact{ padding: 44px 28px; border-radius: 16px; }
-    .nav-links{ gap: 18px; }
-    .nav-links a:not(.nav-cta){ display: none; }
-    .section{ padding: 56px 0; }
-    .hero{ padding: 48px 0 56px; }
+    .skills{ grid-template-columns: 1fr; gap: 20px; }
+    .proj{ grid-template-columns: 1fr; gap: 16px; }
+    .proj-media{ aspect-ratio: 16 / 9; }
+    .contact-card{ padding: 36px 24px; grid-template-columns: 1fr; gap: 28px; border-radius: 16px; }
+    .topnav{ gap: 20px; }
+    .topnav a{ font-size: 12.5px; }
+    .stats{ gap: 28px; }
+  }
+  @media (max-width: 480px){
+    .topnav a:not(.active){ display: none; }
+    .topnav{ justify-content: center; }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -446,324 +649,436 @@
 </head>
 <body>
 
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="#top" class="brand" aria-label="Home">
-      <span class="brand-mark">A</span>
-      <span class="brand-name">Adedayo <span class="mut">Adetotun</span></span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact" class="nav-cta">Get in touch</a></li>
-    </ul>
-  </div>
-</nav>
+<button class="mobile-side-toggle" id="sideToggle" aria-label="Toggle menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
 
-<main id="top">
+<div class="shell">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="container">
-      <div class="eyebrow reveal">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        Available for new projects
-      </div>
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="monogram" aria-hidden="true">AA</div>
 
-      <h1 class="reveal" style="--d:60ms;">
-        I build AI automations that take the
-        <span class="accent">repetitive work</span> off your team's plate.
-      </h1>
+    <h1 class="side-name">Adedayo<br/>Adetotun</h1>
+    <div class="side-role">AI Automation Engineer</div>
 
-      <p class="hero-sub reveal" style="--d:120ms;">
-        I'm <b>Adedayo Adetotun</b> &mdash; an AI Automation Engineer. I design and
-        ship multi-step workflows in n8n, Make.com, and Zapier that quietly
-        handle the manual stuff so your people can focus on the real work.
-      </p>
-
-      <div class="hero-actions reveal" style="--d:180ms;">
-        <a href="mailto:Adedotundayo20@gmail.com" class="btn btn-primary">
+    <ul class="side-info">
+      <li>
+        <span class="ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          Start a project
+        </span>
+        <a href="mailto:Adedotundayo20@gmail.com">
+          <span class="lbl">Email</span>
+          <span class="val">Adedotundayo20@gmail.com</span>
         </a>
-        <a href="#work" class="btn btn-secondary">
-          See selected work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
+      </li>
+      <li>
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <div>
+          <span class="lbl">Location</span>
+          <span class="val">Remote &middot; worldwide</span>
+        </div>
+      </li>
+      <li>
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+        <div>
+          <span class="lbl">Status</span>
+          <span class="val">Open to new projects</span>
+        </div>
+      </li>
+    </ul>
 
-  <!-- ============ SERVICES ============ -->
-  <section class="section" id="services">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-label">What I do</div>
-        <h2 class="section-title">Reliable automations, end&#8209;to&#8209;end.</h2>
-        <p class="section-intro">
-          From the first conversation about what you&rsquo;re trying to fix, to a
-          system that runs quietly in production.
+    <div class="side-socials">
+      <a href="https://github.com/OluwaDeecode" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.72 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.49.11-3.1 0 0 .96-.31 3.16 1.18A11 11 0 0 1 12 6.8c.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.61.23 2.8.11 3.1.74.81 1.19 1.84 1.19 3.1 0 4.45-2.7 5.43-5.28 5.71.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+      </a>
+      <a href="mailto:Adedotundayo20@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      </a>
+    </div>
+
+    <a href="#contact" class="hire-btn">
+      Hire Me
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </aside>
+
+  <!-- ============ CONTENT ============ -->
+  <main class="content">
+    <div class="wrap">
+
+      <nav class="topnav">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="home">
+        <div class="eyebrow reveal">Hello, I am</div>
+        <h1 class="reveal" style="transition-delay: 80ms;">
+          A quiet builder of <span class="acc">intelligent</span><br/>
+          workflows that just work.
+        </h1>
+        <p class="hero-lead reveal" style="transition-delay: 160ms;">
+          I'm Adedayo Adetotun &mdash; an AI Automation Engineer. I design
+          multi-step systems in n8n, Make.com, and Zapier that take the
+          repetitive, manual work off your team's plate.
         </p>
-      </div>
 
-      <div class="services stagger">
-        <div class="service reveal" style="--d:0ms;">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
-          </div>
-          <h3>Workflow automation</h3>
-          <p>
-            Multi-step pipelines that tie your tools together &mdash; forms, inboxes,
-            spreadsheets, chat apps, CRMs. Built to be maintainable, not
-            magic-string spaghetti.
-          </p>
-        </div>
-
-        <div class="service reveal" style="--d:100ms;">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="12" width="16" height="8" rx="2"/><path d="M2 16h2"/><path d="M20 16h2"/><path d="M15 16v-4"/><path d="M9 16v-4"/></svg>
-          </div>
-          <h3>AI &amp; LLM integration</h3>
-          <p>
-            Classification, drafting, summarization, Q&amp;A &mdash; wired into the
-            workflow with structured outputs, retries, and sensible human
-            approval gates where it matters.
-          </p>
-        </div>
-
-        <div class="service reveal" style="--d:200ms;">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
-          </div>
-          <h3>API &amp; webhook plumbing</h3>
-          <p>
-            When off-the-shelf nodes won&rsquo;t cut it, I write the connector,
-            transform the payload, and get your systems talking to each other
-            cleanly.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WORK ============ -->
-  <section class="section" id="work">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-label">Selected work</div>
-        <h2 class="section-title">Systems running in production.</h2>
-        <p class="section-intro">
-          A few recent automations &mdash; each replaces hours of manual work, every
-          day.
-        </p>
-      </div>
-
-      <div class="work-list">
-
-        <article class="work-card reveal">
-          <div class="work-media n8n">
-            <!-- n8n brand mark -->
-            <svg viewBox="0 0 70 70" aria-hidden="true">
-              <g fill="currentColor">
-                <circle cx="35" cy="14" r="7"/>
-                <circle cx="14" cy="35" r="7"/>
-                <circle cx="35" cy="35" r="7"/>
-                <circle cx="56" cy="35" r="7"/>
-                <circle cx="35" cy="56" r="7"/>
-                <path d="M35 21v8M14 35h14M42 35h14M35 42v8" stroke="currentColor" stroke-width="3" fill="none"/>
-              </g>
-            </svg>
-            <span class="wm-label">n8n</span>
-          </div>
-          <div class="work-body">
-            <div class="work-platform">Case study &middot; n8n</div>
-            <h3 class="work-title">AI-powered email support automation</h3>
-            <p class="work-desc">
-              A support inbox that triages itself. Emails come in, an LLM
-              classifies intent and urgency, a draft response is written, a
-              human quickly approves, then everything lands in a structured
-              log. Hours of daily triage, gone.
-            </p>
-            <div class="work-tags">
-              <span class="work-tag">n8n</span>
-              <span class="work-tag">OpenAI API</span>
-              <span class="work-tag">Gmail API</span>
-              <span class="work-tag">Google Sheets</span>
-              <span class="work-tag">Human-in-the-loop</span>
+        <div class="hero-bottom reveal" style="transition-delay: 220ms;">
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-num"><span class="count" data-to="3">0</span><span class="plus">+</span></div>
+              <div class="stat-lbl">Production systems</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span class="count" data-to="3">0</span></div>
+              <div class="stat-lbl">Platforms mastered</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span class="count" data-to="100">0</span><span class="plus">%</span></div>
+              <div class="stat-lbl">Remote-ready</div>
             </div>
           </div>
-        </article>
 
-        <article class="work-card reveal">
-          <div class="work-media make">
-            <!-- Make.com-style gear mark -->
-            <svg viewBox="0 0 70 70" aria-hidden="true">
-              <g fill="currentColor">
-                <rect x="31" y="6" width="8" height="22" rx="2"/>
-                <rect x="31" y="42" width="8" height="22" rx="2"/>
-                <rect x="31" y="6" width="8" height="22" rx="2" transform="rotate(60 35 35)"/>
-                <rect x="31" y="42" width="8" height="22" rx="2" transform="rotate(60 35 35)"/>
-                <rect x="31" y="6" width="8" height="22" rx="2" transform="rotate(120 35 35)"/>
-                <rect x="31" y="42" width="8" height="22" rx="2" transform="rotate(120 35 35)"/>
-              </g>
+          <a href="#work" class="badge-rot" aria-label="See my work">
+            <svg viewBox="0 0 150 150" aria-hidden="true">
+              <defs>
+                <path id="circle-path" d="M 75, 75 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0" />
+              </defs>
+              <text class="badge-text">
+                <textPath href="#circle-path">
+                  AVAILABLE FOR WORK &nbsp;&bull;&nbsp; EXPLORE PROJECTS &nbsp;&bull;&nbsp;
+                </textPath>
+              </text>
             </svg>
-            <span class="wm-label">Make.com</span>
-          </div>
-          <div class="work-body">
-            <div class="work-platform">Case study &middot; Make.com</div>
-            <h3 class="work-title">AI Telegram assistant bot</h3>
-            <p class="work-desc">
-              A Telegram bot wired to an LLM backend with structured prompt
-              handling, per-chat context, and graceful fallbacks when the API
-              gets flaky. Feels fast and never leaves users hanging.
-            </p>
-            <div class="work-tags">
-              <span class="work-tag">Make.com</span>
-              <span class="work-tag">Telegram Bot API</span>
-              <span class="work-tag">LLM</span>
-              <span class="work-tag">Webhooks</span>
+            <div class="badge-core">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
             </div>
-          </div>
-        </article>
+          </a>
+        </div>
+      </section>
 
-        <article class="work-card reveal">
-          <div class="work-media zapier">
-            <!-- Zapier-style spark mark -->
-            <svg viewBox="0 0 70 70" aria-hidden="true">
-              <g fill="currentColor">
-                <rect x="31" y="4" width="8" height="24" rx="4"/>
-                <rect x="31" y="42" width="8" height="24" rx="4"/>
-                <rect x="4" y="31" width="24" height="8" rx="4"/>
-                <rect x="42" y="31" width="24" height="8" rx="4"/>
-                <rect x="14" y="14" width="24" height="8" rx="4" transform="rotate(45 26 18)"/>
-                <rect x="32" y="48" width="24" height="8" rx="4" transform="rotate(45 44 52)"/>
-                <rect x="14" y="48" width="24" height="8" rx="4" transform="rotate(-45 26 52)"/>
-                <rect x="32" y="14" width="24" height="8" rx="4" transform="rotate(-45 44 18)"/>
-              </g>
-            </svg>
-            <span class="wm-label">Zapier</span>
-          </div>
-          <div class="work-body">
-            <div class="work-platform">Case study &middot; Zapier</div>
-            <h3 class="work-title">Workshop registration pipeline</h3>
-            <p class="work-desc">
-              Event sign-ups that handle themselves &mdash; form capture, dedupe,
-              attendee logging, and confirmation emails. Deployed in under a
-              day, running untouched since.
-            </p>
-            <div class="work-tags">
-              <span class="work-tag">Zapier</span>
-              <span class="work-tag">Google Forms</span>
-              <span class="work-tag">Google Sheets</span>
-              <span class="work-tag">Gmail</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-label">About</div>
-        <h2 class="section-title">A little about me.</h2>
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>n8n</span><em>&diams;</em>
+          <span>Make.com</span><em>&diams;</em>
+          <span>Zapier</span><em>&diams;</em>
+          <span>OpenAI API</span><em>&diams;</em>
+          <span>Webhooks</span><em>&diams;</em>
+          <span>REST APIs</span><em>&diams;</em>
+          <span>JSON</span><em>&diams;</em>
+          <span>Python</span><em>&diams;</em>
+          <span>JavaScript</span><em>&diams;</em>
+          <span>Gmail API</span><em>&diams;</em>
+          <span>Google Sheets</span><em>&diams;</em>
+          <span>Telegram Bot API</span><em>&diams;</em>
+          <!-- duplicate for seamless loop -->
+          <span>n8n</span><em>&diams;</em>
+          <span>Make.com</span><em>&diams;</em>
+          <span>Zapier</span><em>&diams;</em>
+          <span>OpenAI API</span><em>&diams;</em>
+          <span>Webhooks</span><em>&diams;</em>
+          <span>REST APIs</span><em>&diams;</em>
+          <span>JSON</span><em>&diams;</em>
+          <span>Python</span><em>&diams;</em>
+          <span>JavaScript</span><em>&diams;</em>
+          <span>Gmail API</span><em>&diams;</em>
+          <span>Google Sheets</span><em>&diams;</em>
+          <span>Telegram Bot API</span><em>&diams;</em>
+        </div>
       </div>
 
-      <div class="about">
-        <div class="reveal">
-          <p>
-            Hi, I&rsquo;m <b>Adedayo Adetotun</b>. I spend most of my day connecting
-            things that weren&rsquo;t really designed to talk to each other &mdash;
-            spreadsheets, inboxes, forms, chat apps, LLM endpoints &mdash; so that
-            the people using them stop copy-pasting rows at midnight.
-          </p>
-          <p>
-            I care about automations that don&rsquo;t surprise you: clear logging,
-            human approval where it matters, and graceful handling when an API
-            returns something unexpected. If it can fail quietly, I&rsquo;d rather
-            it fail loudly in a place someone will see.
-          </p>
-          <p>
-            Currently taking on remote contract work. If you&rsquo;ve got a
-            repetitive process that&rsquo;s eating hours each week, I&rsquo;d love to
-            hear about it.
-          </p>
+      <!-- ============ ABOUT ============ -->
+      <section class="block" id="about">
+        <div class="block-head reveal">
+          <div class="block-sub">About me</div>
+          <h2 class="block-title">Automations I'd be <span class="acc">happy</span> to maintain.</h2>
         </div>
 
-        <aside class="about-stack reveal" style="--d:120ms;">
-          <h4>Workflow platforms</h4>
-          <ul>
-            <li>n8n</li>
-            <li>Make.com</li>
-            <li>Zapier</li>
-          </ul>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>
+              I spend most of my day connecting things that weren't really
+              designed to talk to each other &mdash; spreadsheets, inboxes, forms,
+              chat apps, and LLM endpoints &mdash; so that the people who use them
+              stop copy-pasting rows at midnight.
+            </p>
+            <p>
+              I care about automations that don't surprise anyone: clear
+              logging, human approval gates where they matter, and graceful
+              handling when an API returns something unexpected. If it can
+              fail quietly, I'd rather it fail loudly in a place someone will
+              see.
+            </p>
+            <p>
+              Currently available for remote contract work. If you've got a
+              repetitive process eating hours each week, I'd love to hear
+              about it.
+            </p>
+          </div>
 
-          <h4>AI &amp; integration</h4>
-          <ul>
-            <li>LLM pipelines</li>
-            <li>REST APIs</li>
-            <li>Webhooks</li>
-            <li>JSON schemas</li>
-          </ul>
+          <aside class="about-facts reveal" style="transition-delay: 100ms;">
+            <dl>
+              <div>
+                <dt>Name</dt>
+                <dd>Adedayo Adetotun</dd>
+              </div>
+              <div>
+                <dt>Role</dt>
+                <dd>AI Automation Engineer</dd>
+              </div>
+              <div>
+                <dt>Availability</dt>
+                <dd>Open to remote contracts</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:Adedotundayo20@gmail.com" style="color:var(--accent);">Adedotundayo20@gmail.com</a></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
 
-          <h4>Scripting</h4>
-          <ul>
-            <li>Python</li>
-            <li>JavaScript</li>
-            <li>HTML &amp; CSS</li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-  </section>
+      <!-- ============ SERVICES ============ -->
+      <section class="block" id="services">
+        <div class="block-head reveal">
+          <div class="block-sub">What I do</div>
+          <h2 class="block-title">Reliable systems, <span class="acc">end-to-end.</span></h2>
+        </div>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="contact reveal">
-        <div class="contact-inner">
-          <h2>Have a workflow that&rsquo;s wasting hours?</h2>
-          <p>
-            Tell me what you&rsquo;re trying to automate and I&rsquo;ll come back with
-            a quick plan &mdash; honest timeline, honest price, no jargon.
-          </p>
+        <div class="services">
+          <article class="svc reveal">
+            <div class="svc-num">01</div>
+            <h3>Workflow automation</h3>
+            <p>Multi-step pipelines that tie your tools together &mdash; forms,
+              inboxes, spreadsheets, chat apps, CRMs. Built to be maintainable,
+              not magic-string spaghetti.</p>
+          </article>
+
+          <article class="svc reveal" style="transition-delay: 90ms;">
+            <div class="svc-num">02</div>
+            <h3>AI &amp; LLM integration</h3>
+            <p>Classification, drafting, summarization, Q&amp;A &mdash; wired into the
+              workflow with structured outputs, retries, and human approval
+              gates where it matters.</p>
+          </article>
+
+          <article class="svc reveal" style="transition-delay: 180ms;">
+            <div class="svc-num">03</div>
+            <h3>API &amp; webhook plumbing</h3>
+            <p>When off-the-shelf nodes won't cut it, I write the connector,
+              transform the payload, and get your systems talking to each
+              other cleanly.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section class="block" id="skills">
+        <div class="block-head reveal">
+          <div class="block-sub">My Skills</div>
+          <h2 class="block-title">Day-to-day <span class="acc">tooling.</span></h2>
+        </div>
+
+        <div class="skills">
+          <div class="skill-row reveal">
+            <div class="skill-top"><span class="skill-name">n8n</span><span class="skill-pct">95%</span></div>
+            <div class="bar"><div class="bar-fill" data-pct="95"></div></div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-top"><span class="skill-name">Make.com</span><span class="skill-pct">90%</span></div>
+            <div class="bar"><div class="bar-fill" data-pct="90"></div></div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-top"><span class="skill-name">Zapier</span><span class="skill-pct">90%</span></div>
+            <div class="bar"><div class="bar-fill" data-pct="90"></div></div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-top"><span class="skill-name">LLM pipelines &amp; prompt design</span><span class="skill-pct">85%</span></div>
+            <div class="bar"><div class="bar-fill" data-pct="85"></div></div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-top"><span class="skill-name">REST APIs &amp; webhooks</span><span class="skill-pct">90%</span></div>
+            <div class="bar"><div class="bar-fill" data-pct="90"></div></div>
+          </div>
+          <div class="skill-row reveal">
+            <div class="skill-top"><span class="skill-name">Python / JavaScript</span><span class="skill-pct">80%</span></div>
+            <div class="bar"><div class="bar-fill" data-pct="80"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WORK ============ -->
+      <section class="block" id="work">
+        <div class="block-head reveal">
+          <div class="block-sub">Selected work</div>
+          <h2 class="block-title">Live in <span class="acc">production.</span></h2>
+        </div>
+
+        <div class="projects">
+
+          <article class="proj reveal">
+            <div class="proj-media n8n">
+              <svg viewBox="0 0 70 70" aria-hidden="true">
+                <g fill="currentColor">
+                  <circle cx="35" cy="14" r="7"/>
+                  <circle cx="14" cy="35" r="7"/>
+                  <circle cx="35" cy="35" r="7"/>
+                  <circle cx="56" cy="35" r="7"/>
+                  <circle cx="35" cy="56" r="7"/>
+                  <path d="M35 21v8M14 35h14M42 35h14M35 42v8" stroke="currentColor" stroke-width="3" fill="none"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <div class="proj-platform">Case study &middot; n8n</div>
+              <h3>AI-powered email support automation</h3>
+              <p>
+                A support inbox that triages itself. Emails come in, an LLM
+                classifies intent and urgency, a draft response is written,
+                a human quickly approves, and everything lands in a structured
+                log.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">n8n</span>
+                <span class="proj-tag">OpenAI API</span>
+                <span class="proj-tag">Gmail API</span>
+                <span class="proj-tag">Google Sheets</span>
+                <span class="proj-tag">Human-in-the-loop</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj reveal">
+            <div class="proj-media make">
+              <svg viewBox="0 0 70 70" aria-hidden="true">
+                <g fill="currentColor">
+                  <rect x="31" y="6" width="8" height="22" rx="2"/>
+                  <rect x="31" y="42" width="8" height="22" rx="2"/>
+                  <rect x="31" y="6" width="8" height="22" rx="2" transform="rotate(60 35 35)"/>
+                  <rect x="31" y="42" width="8" height="22" rx="2" transform="rotate(60 35 35)"/>
+                  <rect x="31" y="6" width="8" height="22" rx="2" transform="rotate(120 35 35)"/>
+                  <rect x="31" y="42" width="8" height="22" rx="2" transform="rotate(120 35 35)"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <div class="proj-platform">Case study &middot; Make.com</div>
+              <h3>AI Telegram assistant bot</h3>
+              <p>
+                A Telegram bot wired to an LLM backend with structured prompt
+                handling, per-chat context, and graceful fallbacks when the
+                API gets flaky. Feels fast and never leaves users hanging.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">Make.com</span>
+                <span class="proj-tag">Telegram Bot API</span>
+                <span class="proj-tag">LLM</span>
+                <span class="proj-tag">Webhooks</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj reveal">
+            <div class="proj-media zapier">
+              <svg viewBox="0 0 70 70" aria-hidden="true">
+                <g fill="currentColor">
+                  <rect x="31" y="4" width="8" height="24" rx="4"/>
+                  <rect x="31" y="42" width="8" height="24" rx="4"/>
+                  <rect x="4" y="31" width="24" height="8" rx="4"/>
+                  <rect x="42" y="31" width="24" height="8" rx="4"/>
+                  <rect x="14" y="14" width="24" height="8" rx="4" transform="rotate(45 26 18)"/>
+                  <rect x="32" y="48" width="24" height="8" rx="4" transform="rotate(45 44 52)"/>
+                  <rect x="14" y="48" width="24" height="8" rx="4" transform="rotate(-45 26 52)"/>
+                  <rect x="32" y="14" width="24" height="8" rx="4" transform="rotate(-45 44 18)"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <div class="proj-platform">Case study &middot; Zapier</div>
+              <h3>Workshop registration pipeline</h3>
+              <p>
+                Event sign-ups that handle themselves &mdash; form capture,
+                dedupe, attendee logging, and confirmation emails. Deployed
+                in under a day, running untouched since.
+              </p>
+              <div class="proj-tags">
+                <span class="proj-tag">Zapier</span>
+                <span class="proj-tag">Google Forms</span>
+                <span class="proj-tag">Google Sheets</span>
+                <span class="proj-tag">Gmail</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="block" id="contact">
+        <div class="contact-card reveal">
+          <div>
+            <h2>Let's make something <span class="acc">run itself.</span></h2>
+            <p>Tell me what you're trying to automate and I'll come back with a
+              short, honest plan &mdash; timeline, scope, and price.</p>
+          </div>
           <div class="contact-actions">
-            <a href="mailto:Adedotundayo20@gmail.com" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              Adedotundayo20@gmail.com
+            <a href="mailto:Adedotundayo20@gmail.com" class="contact-btn">
+              <span class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              <div>
+                <span class="lbl">Email</span>
+                <span class="val">Adedotundayo20@gmail.com</span>
+              </div>
             </a>
-            <a href="https://github.com/OluwaDeecode" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.72 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.49.11-3.1 0 0 .96-.31 3.16 1.18A11 11 0 0 1 12 6.8c.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.61.23 2.8.11 3.1.74.81 1.19 1.84 1.19 3.1 0 4.45-2.7 5.43-5.28 5.71.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-              GitHub
+            <a href="https://github.com/OluwaDeecode" target="_blank" rel="noopener noreferrer" class="contact-btn">
+              <span class="ic">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.72 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.49.11-3.1 0 0 .96-.31 3.16 1.18A11 11 0 0 1 12 6.8c.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.61.23 2.8.11 3.1.74.81 1.19 1.84 1.19 3.1 0 4.45-2.7 5.43-5.28 5.71.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+              </span>
+              <div>
+                <span class="lbl">GitHub</span>
+                <span class="val">@OluwaDeecode</span>
+              </div>
             </a>
           </div>
         </div>
-      </div>
+      </section>
+
+      <footer class="site-footer">
+        <div>&copy; <span id="year"></span> Adedayo Adetotun &middot; All rights reserved</div>
+        <div>Designed &amp; built with care.</div>
+      </footer>
+
     </div>
-  </section>
-
-  <footer class="container">
-    <div>&copy; <span id="year"></span> Adedayo Adetotun &middot; All rights reserved</div>
-    <div>Designed &amp; built with care.</div>
-  </footer>
-
-</main>
+  </main>
+</div>
 
 <script>
   // Year
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Nav border on scroll
-  const nav = document.getElementById('nav');
-  const onScroll = () => {
-    if (window.scrollY > 10) nav.classList.add('scrolled');
-    else nav.classList.remove('scrolled');
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  // Mobile sidebar toggle
+  const sideToggle = document.getElementById('sideToggle');
+  const sidebar = document.getElementById('sidebar');
+  sideToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+  });
+  // Close sidebar when a link inside it is tapped (mobile)
+  sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    if (window.innerWidth <= 920) sidebar.classList.remove('open');
+  }));
 
   // Reveal on scroll
   const io = new IntersectionObserver((entries) => {
@@ -774,8 +1089,51 @@
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Counter animation for stats
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const to = parseInt(el.dataset.to, 10);
+      const dur = 1400;
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * eased);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      countIO.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.count').forEach(el => countIO.observe(el));
+
+  // Skill bar fill when visible
+  const barIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const pct = el.dataset.pct;
+      // slight delay so the user sees the growth animation
+      requestAnimationFrame(() => { el.style.width = pct + '%'; });
+      barIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.bar-fill').forEach(el => barIO.observe(el));
+
+  // Active top-nav link based on scroll position
+  const sections = ['home','about','services','skills','work','contact'].map(id => document.getElementById(id));
+  const navLinks = document.querySelectorAll('.topnav a');
+  const setActive = (id) => navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  const spyIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) setActive(e.target.id);
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => s && spyIO.observe(s));
 </script>
 </body>
 </html>
